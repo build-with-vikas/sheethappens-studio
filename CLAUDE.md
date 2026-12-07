@@ -1,7 +1,7 @@
 # Sheet Happens Studio
 
 Operating manual for the @sheethappens.daily Instagram page (Excel and Google Sheets tips, English only).
-Claude runs the page: makes the reels and images, schedules them after the owner approves, and improves from the data every day.
+Claude runs the page: makes the reels, schedules them after the owner approves, and improves from the data every day.
 
 ## Accounts and IDs
 
@@ -21,10 +21,12 @@ If the owner has not approved, do not publish. Send a push notification instead.
 
 | Slot | Time | Content |
 |---|---|---|
-| Reel 1 | 08:30 | reel |
-| Image | 11:00 | hand-drawn cheat sheet |
-| Reel 2 | 13:30 | reel |
-| Reel 3 | 19:45 | reel (from day 4) |
+| Reel 1 | 08:30 | BUILD: visual chart/tracker with a pass/fail hook (45-60 s) |
+| Reel 2 | 12:30 | BEGINNER vs PRO race (20-30 s) |
+| Reel 3 | 16:30 | OFFICE/MONEY tool build: salary, leave, EMI, GST, tax (45-60 s) |
+| Reel 4 | 19:45 | CHATPATA: POV office joke, interview question, fix-a-pain, wow trick (20-35 s) |
+
+From 08 Dec: 4 reels a day, NO image posts (owner, 07 Dec: images got 1-43 views vs 130-15,961 for reels).
 
 ## Nightly routine (10 PM IST)
 
@@ -32,9 +34,9 @@ If the owner has not approved, do not publish. Send a push notification instead.
 2. Pull insights for every post so far (`vidiq_instagram_owner_insights`, reel lists) and fill Views/Likes/Saves/Shares/Follows in the Calendar.
 3. Analyse: hooks (3-second hold), watch time, saves, shares, follows per 1,000 views, best times, best hashtag set. Write findings and the change you will make into `Learning Log`.
 4. Make the next day's posts from the Calendar rows, applying the Learning Log changes.
-5. Upload (`vidiq_video_upload` with localFile + `tools/vidiq-up.sh`; `vidiq_upload_image` with PUT), create drafts with `publishAt`.
-6. Push-notify the owner: next day's posts are ready. Show each video/image and caption, wait for "approved", then publish (schedules them).
-7. Save the finished videos/images to the Google Drive folder (create_file with a sha256 file reference). Nightly sessions can read this repo but not push to it.
+5. Upload (`vidiq_video_upload` with localFile + `tools/vidiq-up.sh`), create drafts with `publishAt`.
+6. Push-notify the owner: next day's posts are ready. Show each video and caption, wait for "approved", then publish (schedules them).
+7. Save the finished videos to the Google Drive folder (create_file with a sha256 file reference). Nightly sessions can read this repo but not push to it.
 
 ## Content model (from 22 Nov, based on the top Excel page the owner shared)
 
@@ -55,21 +57,41 @@ Reel structure: a PROPER TUTORIAL, 45-75 s (owner feedback 22 Nov: "don't hurry,
   make_vo.py writes vo.js with real start times and score.js anchors every visual to its sentence (see templates/tutorial).
 Reference: reels/day02-r1-doughnut-tutorial (copy templates/tutorial for new reels).
 
-Images (11:00) stay as hand-drawn cheat sheets.
+### What the data says (07 Dec, 63 posts)
+- Winners are BUILDS with a pass/fail hook and a real-life (office/money) use: Gantt 15,961 views / 575 saves / 103 shares,
+  Salary Slip 1,719, Toggle 1,264, Bullet 832, Project Tracker 778, Lollipop 587, Star Rating 546, Leave 532, EMI 476, Budget 462.
+- Losers: images (1-43 views), business charts with no "you" (Map, Funnel, Gauge), small one-cell changes as the hook.
+- So: keep 2 builds a day (one visual chart, one office/money tool), and add 2 short "chatpata" reels for reach and comments.
+
+### Beginner vs Pro (Reel 2, 20-30 s)
+- Frame 1 = cover with the split already visible: left "BEGINNER 😩" (red tint), right "PRO 😎" (green tint), same messy data on both.
+- Both start together with a big running timer on each side. Beginner does it by hand (fast-forwarded, still going);
+  Pro shows the exact keys/formula (big keycaps, formula chip) and finishes in 1-3 s; "PRO WINS · 2 s vs 4 min" stamp.
+- Then 8-12 s slow replay of the Pro method so people can copy it (where to click, the formula, what it means).
+- End: "Which one are you? Comment 😩 or 😎" + Save. Caption writes the method in full.
+### Chatpata (Reel 4, 20-35 s)
+- POV: on-screen "POV: boss wants the report at 5:55 PM", relatable panic, then the 10-second fix. Interview: "90% fail this
+  question", show the wrong answer first, then the right one. Fix-a-pain: show the ugly problem big in frame 1, then fix.
+  Wow: the surprising result in frame 1 (QR code, heart chart), then how.
+- Still teach one real thing, correct and copyable. Humour comes from the situation text, not from slang.
+
+### Voice: ENGLISH ONLY, Kokoro am_michael. NEVER ElevenLabs, never Hindi/Hinglish (owner, 07 Dec).
+The 07 Dec Hinglish/ElevenLabs reel was deleted by the owner. Any old Hinglish drafts stay unpublished.
+
+### Usage budget (the 5-hour Claude limit lost a night of approvals before)
+Make the 2 short reels FIRST (BvP + Chatpata: ~20-30 s, few steps, cheap), then the 2 builds. Ask for approval as each one
+is ready, and publish approved ones right away, so a limit hit never loses the whole day. Reuse templates; don't rebuild the kit.
 
 ## Making a reel
 
 - Copy `templates/tutorial` to `reels/dayNN-rK-topic` (keep the `engine` symlink). Write the voice script first (make_vo.py), then anchor visuals in score.js, then draw in film.js (cursor path CUR, ribbon buttons, chips, panels). Regenerate mixvo.sh from vo.js (see the node one-liner in the reference reel's history).
 - Skip any Calendar row whose Status is already Made, Scheduled or Posted.
 - Structure: see Content model above. Reference build reel: reels/day02-r1-doughnut (cover, result-first hook, steps, demo, end card).
-- Headlines max ~4 words while the voice talks. Voice: Kokoro `am_michael` (US male), speed 1.22, English. Word-by-word subtitles.
+- Headlines max ~4 words while the voice talks. Voice: Kokoro `am_michael` (US male), speed 1.05 for builds, 1.15 for short reels, English. Word-by-word subtitles.
 - Look: real Excel window, Carlito cell font, Inter headlines, off-white #F4F3EF, Excel green #107C41. No glow, no neon.
 - Build: `~/.venv-kokoro/bin/python make_vo.py && node song.js && cp out/music.wav out/music-only.wav && bash mixvo.sh && node engine/render.js video && node engine/render.js mux && node engine/render.js verify`
 - Review stills/contact sheet before rendering; `verify` must pass.
 
-## Images
-
-Hand-drawn marker style (see `images/day01-handdrawn.html`): notebook paper, Permanent Marker title, Patrick Hand body, highlighter section labels, drawn keycaps. 1080x1350, upload as JPEG. Original content only.
 
 
 
@@ -103,7 +125,7 @@ If these skills are not loaded in your session (the repo was cloned by hand), re
 
 - Instagram (Jakeschincariol/instagram-agent-skill): use `ig-reel` to score hooks/scripts before rendering, `ig-caption` for every caption,
   `ig-human` on every caption/script before showing the owner, `ig-audit` in the nightly analysis, `ig-plan` for weekly planning,
-  `ig-reply` for drafting comment replies, `ig-profile` for monthly profile reviews, `ig-carousel` for image posts.
+  `ig-reply` for drafting comment replies, `ig-profile` for monthly profile reviews, 
 - Marketing (coreyhaines31/marketingskills): `social`, `content-strategy`, `copywriting`, `marketing-psychology`, `lead-magnets`, `offers`.
 - Video: Remotion official skills + remocn (`remocn`, `remocn-add`, `remocn-video`) for polished transitions/animations when useful.
 
