@@ -31,7 +31,7 @@ From 08 Dec: 4 reels a day, NO image posts (owner, 07 Dec: images got 1-43 views
 ## Nightly routine (10 PM IST)
 
 1. Run `./setup.sh` (installs the free Kokoro voice) if `~/.venv-kokoro` is missing.
-2. Pull stats for recent posts (`vidiq_instagram_my_post_analytics` with platformPostIds, max 25 per call; check credits with vidiq_balance first) and fill Views/Likes/Saves/Shares/Follows in the Calendar.
+2. Do NOT pull post stats or analytics (owner, 08 Dec: paid analytics tools cost credits). Use only the numbers already in the Calendar.
 3. Analyse: hooks (3-second hold), watch time, saves, shares, follows per 1,000 views, best times, best hashtag set. Write findings and the change you will make into `Learning Log`.
 4. Make the next day's posts from the Calendar rows, applying the Learning Log changes.
 5. Upload (`vidiq_video_upload` with localFile + `tools/vidiq-up.sh`), create drafts with `publishAt`.
@@ -102,7 +102,7 @@ is ready, and publish approved ones right away, so a limit hit never loses the w
   on-screen question ("Want this tracker? 60 seconds."). No static frames in the first 3 seconds.
 - Before uploading ANY video, extract frame 1 (`ffmpeg -i x.mp4 -frames:v 1 f0.png`) and look at it: it must be the branded cover. Instagram uses frame 1 as the thumbnail and it cannot be changed after posting. (22 Nov: two reels went out with blank thumbnails.)
 - Score every opening line with `ig-reel` (hookscore) before rendering; rewrite anything weak.
-- Every night log skip rate, avg watch % and profile visits per reel (vidiq_instagram_my_post_analytics, 5 credits per call: pull up to 25 posts per call, so 1-2 calls a night).
+- Do not call paid analytics tools (owner, 08 Dec).
 - Trial Reels: after the owner approves, publish ONE of the next day's reels right away as a Trial Reel
   (vidiq_instagram_publish_reel with trialParams {graduationStrategy: "SS_PERFORMANCE"}) instead of scheduling it;
   schedule the other posts as usual. Note it in the Calendar Notes.
