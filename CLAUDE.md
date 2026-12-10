@@ -21,10 +21,13 @@ If the owner has not approved, do not publish. Send a push notification instead.
 
 | Slot | Time | Content |
 |---|---|---|
-| Reel 1 | 08:30 | BUILD: visual chart/tracker with a pass/fail hook (45-60 s) |
-| Reel 2 | 12:30 | BEGINNER vs PRO race (20-30 s) |
-| Reel 3 | 16:30 | OFFICE/MONEY tool build: salary, leave, EMI, GST, tax (45-60 s) |
-| Reel 4 | 19:45 | CHATPATA: POV office joke, interview question, fix-a-pain, wow trick (20-35 s) |
+| Reel 1 | 08:30 | BUILD: advanced chart or dashboard (auto Gantt, slicer dashboard, KPI cards) |
+| Reel 2 | 12:30 | FORMULA: modern Excel formulas building something real (FILTER, SORT, LET, LAMBDA, GROUPBY, TEXTSPLIT) |
+| Reel 3 | 16:30 | OFFICE SYSTEM: attendance to payroll, inventory reorder, loan schedule, GST invoice, tax |
+| Reel 4 | 19:45 | AUTOMATE: Power Query, macros, Goal Seek, Forecast Sheet, live data |
+
+ADVANCED ONLY (owner, 10 Dec: "you are posting very basic tips which people don't want"). No basic shortcuts, no
+Beginner vs Pro races, no small fixes (print, #N/A, SUM=0). Make exactly what the Calendar row says.
 
 From 08 Dec: 4 reels a day, NO image posts (owner, 07 Dec: images got 1-43 views vs 130-15,961 for reels).
 
@@ -63,23 +66,15 @@ Reference: reels/day02-r1-doughnut-tutorial (copy templates/tutorial for new ree
 - Losers: images (1-43 views), business charts with no "you" (Map, Funnel, Gauge), small one-cell changes as the hook.
 - So: keep 2 builds a day (one visual chart, one office/money tool), and add 2 short "chatpata" reels for reach and comments.
 
-### Beginner vs Pro (Reel 2, 20-30 s)
-- Frame 1 = cover with the split already visible: left "BEGINNER 😩" (red tint), right "PRO 😎" (green tint), same messy data on both.
-- Both start together with a big running timer on each side. Beginner does it by hand (fast-forwarded, still going);
-  Pro shows the exact keys/formula (big keycaps, formula chip) and finishes in 1-3 s; "PRO WINS · 2 s vs 4 min" stamp.
-- Then 8-12 s slow replay of the Pro method so people can copy it (where to click, the formula, what it means).
-- End: "Which one are you? Comment 😩 or 😎" + Save. Caption writes the method in full.
-### Chatpata (Reel 4, 20-35 s)
-- POV: on-screen "POV: boss wants the report at 5:55 PM", relatable panic, then the 10-second fix. Interview: "90% fail this
-  question", show the wrong answer first, then the right one. Fix-a-pain: show the ugly problem big in frame 1, then fix.
-  Wow: the surprising result in frame 1 (QR code, heart chart), then how.
-- Still teach one real thing, correct and copyable. Humour comes from the situation text, not from slang.
+### Reel length
+All 4 reels are proper tutorials, 45-75 s, from templates/tutorial: result first (pass/fail hook), numbered steps, cursor,
+red ring, menu-path chips, plain-English meaning of every formula. Teach something the viewer could not do before.
 
 ### Voice: ENGLISH ONLY, Kokoro am_michael. NEVER ElevenLabs, never Hindi/Hinglish (owner, 07 Dec).
 The 07 Dec Hinglish/ElevenLabs reel was deleted by the owner. Any old Hinglish drafts stay unpublished.
 
 ### Usage budget (the 5-hour Claude limit lost a night of approvals before)
-Make the 2 short reels FIRST (BvP + Chatpata: ~20-30 s, few steps, cheap), then the 2 builds. Ask for approval as each one
+Make the reels in time order. Ask for approval as each one
 is ready, and publish approved ones right away, so a limit hit never loses the whole day. Reuse templates; don't rebuild the kit.
 
 ## Making a reel
