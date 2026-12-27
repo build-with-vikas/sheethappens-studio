@@ -4,3 +4,7 @@ out/
 *.m4a
 node_modules/
 glowup-reel1/assets/shots/
+glowup-reel3/ref/
+glowup-reel3/comp/
+glowup-reel3/final/
+glowup-reel3/*.ttf
