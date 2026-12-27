@@ -18,8 +18,8 @@ def top(im):
         d.text((540, 215 + i * 92), l, font=F1, fill=INK, anchor='mm')
 def bottom(im, k):
     d = ImageDraw.Draw(im); box(d, 1290, 1520)
-    d.text((540, 1350), 'Capy Club habit tracker', font=F2, fill=INK, anchor='mm')
-    d.text((540, 1445), 'glowuptemplates.in', font=F3, fill=RED, anchor='mm')
+    d.text((540, 1350), 'Want this template?', font=F2, fill=INK, anchor='mm')
+    d.text((540, 1445), 'Comment “LINK”', font=F3, fill=RED, anchor='mm')
 os.makedirs('final', exist_ok=True)
 for p in sorted(glob.glob('comp/c*.png')):
     f = int(p[-8:-4]); im = Image.open(p).convert('RGB')
