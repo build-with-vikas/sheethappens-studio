@@ -10,3 +10,8 @@ glowup-reel3/final/
 glowup-reel3/*.ttf
 glowup-reel3/final2/
 glowup-reel4/pdf/
+glowup-reel4/snap/
+glowup-reel4/comp_*/
+glowup-reel4/final_*/
+glowup-reel4/track.npz
+glowup-reel4/out_*_ticks.json
