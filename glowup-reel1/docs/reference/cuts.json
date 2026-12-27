@@ -1,0 +1,23 @@
+{
+ "source": "/root/.claude/uploads/3f1085c6-3f16-5919-b1f6-2a020aa16f4e/68f97144-How_to_make_Habits_Tracker_Dashboard_Every_students_needa_Habit_Tracker_in_2026.mp4",
+ "duration": 15.906,
+ "threshold": 0.25,
+ "note": "hard cuts only; seamless transitions (match cuts, morphs, irises) are not counted",
+ "cuts": [
+  2.633,
+  5.633,
+  9.533,
+  13.067
+ ],
+ "shots": [
+  2.633,
+  3,
+  3.9,
+  3.534,
+  2.839
+ ],
+ "shot_count": 5,
+ "mean_shot_s": 3.181,
+ "median_shot_s": 3,
+ "cuts_per_10s": 2.51
+}
